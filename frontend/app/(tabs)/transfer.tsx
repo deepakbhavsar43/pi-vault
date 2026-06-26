@@ -69,9 +69,7 @@ export default function Transfer() {
 
   const cancelRow = async (t: TransferItem) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    await api.del(`/sync/transfer/${t.id}/cancel`).catch(() =>
-      api.post(`/sync/transfer/${t.id}/cancel`)
-    );
+    await api.post(`/sync/transfer/${t.id}/cancel`);
     load();
   };
 

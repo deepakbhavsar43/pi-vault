@@ -2,9 +2,13 @@ import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Platform, StyleSheet, View } from "react-native";
 import { BlurView } from "expo-blur";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from "@/src/theme";
 
 export default function TabsLayout() {
+  const insets = useSafeAreaInsets();
+  const baseHeight = Platform.OS === "ios" ? 50 : 56;
+
   return (
     <Tabs
       screenOptions={{
@@ -19,8 +23,9 @@ export default function TabsLayout() {
           backgroundColor:
             Platform.OS === "ios" ? "transparent" : "rgba(255,255,255,0.96)",
           elevation: 0,
-          height: Platform.OS === "ios" ? 84 : 64,
+          height: baseHeight + insets.bottom,
           paddingTop: 6,
+          paddingBottom: insets.bottom,
         },
         tabBarBackground: () =>
           Platform.OS === "ios" ? (

@@ -1,0 +1,159 @@
+{
+  "app_name": "PiVault",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A private, self-hosted sanctuary that frames your family memories with native iOS elegance, absolute data sovereignty, and intuitive sync mechanics.",
+  "color": {
+    "surface": "#FFFFFF",
+    "onSurface": "#111111",
+    "surfaceSecondary": "#F2F2F7",
+    "onSurfaceSecondary": "#3C3C43",
+    "surfaceTertiary": "#E5E5EA",
+    "onSurfaceTertiary": "#8E8E93",
+    "surfaceInverse": "#1C1C1E",
+    "onSurfaceInverse": "#F2F2F7",
+    "brand": "#4A7B59",
+    "brandPrimary": "#3A6346",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#D8E6DE",
+    "onBrandSecondary": "#2E4F38",
+    "brandTertiary": "#EAF2ED",
+    "onBrandTertiary": "#4A7B59",
+    "success": "#34C759",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FF9500",
+    "onWarning": "#FFFFFF",
+    "error": "#FF3B30",
+    "onError": "#FFFFFF",
+    "info": "#8E8E93",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E5EA",
+    "borderStrong": "#C7C7CC",
+    "divider": "#E5E5EA"
+  },
+  "typography": {
+    "displayFontFamily": "Geist",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous iOS-native padding. Cards never flush to edge, minimum 16pt margin. Thumb zone respected for primary actions.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 1,
+  "navigation": "bottom_tabs",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Bottom tab bar when gallery content scrolls behind it",
+      "Sticky header backgrounds on the main gallery date-scroll",
+      "Featured Pi Server hero card backdrop",
+      "Floating top-bar badge for 'Syncing N files' status"
+    ],
+    "dont's": [
+      "Every single photo card",
+      "Form inputs in the setup screen",
+      "Body content areas"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "haptics": {
+    "events": {
+      "pi_connected": "success",
+      "photo_multi_select": "selection",
+      "queue_pause_resume": "impactLight",
+      "tab_change": "selection"
+    }
+  },
+  "screens": [
+    {
+      "name": "Dashboard",
+      "purpose": "Overview of server connection, storage utilization, and quick access to sync metrics.",
+      "states": {
+        "loading": "Centered spinner",
+        "empty": "Illustration of a disconnected server + 'Setup Pi' CTA",
+        "error": "Readable offline message + 'Retry Connection' button"
+      },
+      "layout": "Top: Glass header. Hero card: Image of Pi Server board with vertical gradient scrim (transparent to 80% surfaceInverse) and connection status overlaid. Middle: Storage usage segmented progress bars (Phone vs Pi). Bottom: Quick stats cards (Synced, Pending, Failed) using a 2-column grid layout."
+    },
+    {
+      "name": "Gallery",
+      "purpose": "Fast, smooth grid of media with tiny, unobtrusive sync-status overlay icons.",
+      "states": {
+        "loading": "Skeleton grid",
+        "empty": "Camera illustration + 'Take your first photo' or 'Upload files' CTA",
+        "error": "Error reading local/remote files + Retry button"
+      },
+      "layout": "Sticky glass header with Timeline/Album segment control. Floating 'Syncing N files' badge at the top if transfers are active. Content: 3-col or 4-col square grid. Each thumbnail has a tiny bottom-right icon: green check (synced), grey circle (syncing), or yellow download arrow (offline)."
+    },
+    {
+      "name": "TransferQueue",
+      "purpose": "Granular view of active uploads/downloads, allowing pause and cancel.",
+      "states": {
+        "loading": "Spinner",
+        "empty": "Green check illustration + 'All files are up to date' text",
+        "error": "List of failed files with 'Retry All' CTA"
+      },
+      "layout": "List layout. Each row: Square thumbnail on left, filename & progress bar in center, inline Pause/Cancel icon button on right. Top sticky header with 'Pause All' action."
+    },
+    {
+      "name": "Settings",
+      "purpose": "Manage Pi connection, family device access, and auto-sync preferences.",
+      "states": {
+        "loading": "Spinner",
+        "empty": "N/A",
+        "error": "Failed to load preferences + Retry"
+      },
+      "layout": "Standard iOS grouped list. Sections for Server Setup (Host/Port/User), Sync Preferences (Wi-Fi only, background sync), and Family Devices. Use tinted icon containers for row leading visuals."
+    }
+  ],
+  "images": {
+    "hero_pi_server": {
+      "url": "https://images.pexels.com/photos/10635975/pexels-photo-10635975.jpeg",
+      "dark": "https://images.unsplash.com/photo-1553406830-f6e44ac97624?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwzfHxyYXNwYmVycnklMjBwaSUyMHNlcnZlciUyMHNldHVwfGVufDB8fHx8MTc4MjQ1MDY5NHww&ixlib=rb-4.1.0&q=85",
+      "alt": "Raspberry Pi Server Board"
+    },
+    "empty_gallery_fallback": {
+      "url": "https://images.unsplash.com/photo-1727334291061-fd29582ef9dc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwxfHxmYW1pbHklMjBwaG90byUyMGdhbGxlcnklMjBwaG9uZSUyMGxheW91dHxlbnwwfHx8fDE3ODI0NTA2OTR8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Family taking photos"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strict Color Adherence: Do not use ANY blue, purple, or indigo tokens. Stick to the provided Moss Green ('brand') and Slate/Neutral surfaces.",
+    "Typography: Use Geist. NEVER use a font weight heavier than 500. Hierarchy is established through size, not boldness.",
+    "Gallery Performance: Use 'expo-image' for all thumbnails and ensure a performant list (like FlashList) is used to maintain smooth scrolling.",
+    "Sync Indicators: Emulate Nextcloud's detail queue (with progress bars and MB/s) inside the Transfer Queue screen, but use Synology's aggregated 'Syncing' badge on the main Gallery view to avoid clutter.",
+    "Image Scrims: The hero_pi_server image on the Dashboard MUST use a vertical gradient scrim (layer 1) under the text to guarantee WCAG contrast.",
+    "Touch Targets: Ensure all inline actions (Pause/Cancel on queue items) have a hitSlop or minimum 44x44pt size.",
+    "Haptics: Wire haptics directly to the events defined in the haptics block (e.g., successful connection, pausing sync)."
+  ]
+}

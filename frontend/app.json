@@ -13,7 +13,8 @@
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Pick photos to back up to your Pi server",
         "NSPhotoLibraryAddUsageDescription": "Save downloaded photos to your library"
-      }
+      },
+      "bundleIdentifier": "com.emergent.piphotovault.j4206b"
     },
     "android": {
       "adaptiveIcon": {
@@ -21,7 +22,11 @@
         "backgroundColor": "#000"
       },
       "edgeToEdgeEnabled": true,
-      "permissions": ["READ_MEDIA_IMAGES", "READ_MEDIA_VIDEO"]
+      "permissions": [
+        "READ_MEDIA_IMAGES",
+        "READ_MEDIA_VIDEO"
+      ],
+      "package": "com.emergent.piphotovault.j4206b"
     },
     "web": {
       "bundler": "metro",
